@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>KLYRIVO OS | Business Operating System</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: #f8fafc;
+    }
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #293548;
+    }
+    .logo { font-size: 25px; font-weight: bold; }
+    select, button {
+      padding: 11px 15px;
+      border-radius: 9px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: white;
+      font-size: 15px;
+    }
+    main {
+      max-width: 1000px;
+      margin: 65px auto;
+      padding: 25px;
+    }
+    h1 { font-size: clamp(32px, 6vw, 55px); }
+    p { color: #aab8ca; line-height: 1.7; }
+    .panel {
+      margin-top: 35px;
+      padding: 25px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+    }
+    .button {
+      display: inline-block;
+      margin-top: 15px;
+      background: #16a37a;
+      border: none;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">KLYRIVO OS</div>
+    <select id="language" aria-label="Language">
+      <option value="en">English</option>
+      <option value="id">Indonesia</option>
+      <option value="nl">Nederlands</option>
+    </select>
+  </header>
+
+  <main>
+    <h1 id="heading">One Workspace. Smarter Business.</h1>
+    <p id="description">
+      A smarter workspace to manage your business, customers,
+      operations and growth in one place.
+    </p>
+
+    <section class="panel">
+      <h2 id="panelTitle">Your business starts here</h2>
+      <p id="panelText">
+        KLYRIVO OS is being built as a multilingual,
+        international business platform.
+      </p>
+      <button class="button" id="startButton">Explore KLYRIVO OS</button>
+    </section>
+  </main>
+
+  <footer>© 2026 KLYRIVO OS. All rights reserved.</footer>
+
+  <script>
+    const translations = {
+      en: {
+        heading: "One Workspace. Smarter Business.",
+        description: "A smarter workspace to manage your business, customers, operations and growth in one place.",
+        title: "Your business starts here",
+        text: "KLYRIVO OS is being built as a multilingual, international business platform.",
+        button: "Explore KLYRIVO OS"
+      },
+      id: {
+        heading: "Satu Workspace. Bisnis Lebih Cerdas.",
+        description: "Kelola bisnis, pelanggan, operasional, dan pertumbuhan dalam satu tempat.",
+        title: "Bisnis Anda dimulai di sini",
+        text: "KLYRIVO OS sedang dikembangkan sebagai platform bisnis internasional multibahasa.",
+        button: "Jelajahi KLYRIVO OS"
+      },
+      nl: {
+        heading: "Eén Werkplek. Slimmer Ondernemen.",
+        description: "Beheer uw bedrijf, klanten, activiteiten en groei op één plek.",
+        title: "Uw bedrijf begint hier",
+        text: "KLYRIVO OS wordt ontwikkeld als een meertalige, internationale bedrijfsplatform.",
+        button: "Ontdek KLYRIVO OS"
+      }
+    };
+
+    document.getElementById("language").addEventListener("change", (event) => {
+      const t = translations[event.target.value];
+      document.getElementById("heading").textContent = t.heading;
+      document.getElementById("description").textContent = t.description;
+      document.getElementById("panelTitle").textContent = t.title;
+      document.getElementById("panelText").textContent = t.text;
+      document.getElementById("startButton").textContent = t.button;
+    });
+
+    document.getElementById("startButton").addEventListener("click", () => {
+      alert("Welcome to KLYRIVO OS!");
+    });
+  </script>
+</body>
+</html>
